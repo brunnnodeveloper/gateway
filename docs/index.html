@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Follow a simulated Brazilian Pix payment from settlement to fraud review and a full refund.">
-<title>Clara | Brazilian payment sandbox</title>
+<title>White | Brazilian payment gateway</title>
 <style>
 *{box-sizing:border-box}body{background:#071d2b;color:#f4faf9;font:17px/1.6 system-ui;margin:auto;width:min(1120px,90%)}
 header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -17,13 +17,13 @@ pre{padding:21px;background:#112f3d;border-radius:14px;overflow:auto;font-size:1
 article{min-width:0}footer{border-top:1px solid #31505a}
 @media(max-width:760px){section{grid-template-columns:1fr;padding:32px 0;gap:12px}}
 </style>
-<header><strong>clara</strong><nav><a href="#start">Run locally</a><a href="https://github.com/brunnnodeveloper/gateway">GitHub</a></nav></header>
-<section><article><small>Brazilian payment sandbox</small><h1>From Pix to a full refund.</h1></article>
+<header><strong>White</strong><nav><a href="#start">Run locally</a><a href="https://github.com/brunnnodeveloper/gateway">GitHub</a></nav></header>
+<section><article><small>Brazilian payment gateway</small><h1>From Pix to a full refund.</h1></article>
 <article><p>Follow a BRL 125.00 test payment through settlement, a scam report and a merchant ban. The 18-second walkthrough uses fictional transactions. No money moves.</p>
 <nav><a href="walkthrough.mp4">Open MP4</a><a href="preview.gif">View animated GIF</a></nav></article></section>
-<video controls playsinline preload="auto" muted aria-label="Six-step fraud review walkthrough" src="walkthrough.mp4"></video>
+<video poster="dashboard.png" controls playsinline preload="auto" muted aria-label="Six-step fraud review walkthrough" src="walkthrough.mp4"></video>
 <section id="start"><article><h2>How the review works</h2>
-<p>Create a Pix charge, simulate settlement and report the payment. Clara blocks the merchant while the report is open. A reviewer can dismiss a false alarm or confirm fraud, ban the merchant and refund the original payer in full.</p>
+<p>Create a Pix charge, simulate settlement and report the payment. White blocks the merchant while the report is open. A reviewer can dismiss a false alarm or confirm fraud, ban the merchant and refund the original payer in full.</p>
 <p>This is the project's white gateway policy. Every report calls for action. Detection depends on simulated alerts and reports.</p></article>
 <article><h2>Run the sandbox offline</h2><p>Install Node.js 24 and Git. Clone once, then run locally without third-party packages.</p>
 <pre>git clone https://github.com/brunnnodeveloper/gateway.git
@@ -31,4 +31,4 @@ cd gateway
 node --test
 node server.mjs</pre>
 <p>Open the private URL printed in your terminal. Keep the review key private. This public page only plays the recording.</p></article></section>
-<footer><a href="https://brunnojob.tech/">brunnojob.tech</a><a href="https://github.com/brunnnodeveloper/gateway#readme">API and security guide</a></footer></html>
+<footer><span>About me · <a href="https://github.com/brunnnodeveloper">Brunno</a></span><a href="https://brunnojob.tech/">brunnojob.tech</a><a href="https://github.com/brunnnodeveloper/gateway#readme">API and security guide</a></footer></html>

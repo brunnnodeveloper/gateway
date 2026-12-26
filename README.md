@@ -1,8 +1,10 @@
-# Clara | Brazilian payment gateway simulator
+# White | Brazilian payment gateway
 
-[GitHub Pages](https://brunnnodeveloper.github.io/gateway/) · [Video walkthrough](https://brunnnodeveloper.github.io/gateway/walkthrough.mp4) · [brunnojob.tech](https://brunnojob.tech/)
+[![White dashboard showing simulated Brazilian payments and a transaction under review](docs/dashboard.png)](https://brunnnodeveloper.github.io/gateway/)
 
-Clara is a hands-on lab for payment processing and fraud review. The HTTP API, transaction rules, audit events and SQLite storage run locally. Merchants, authorizations, settlement and refunds are simulated. No bank receives a request and no money moves.
+[https://brunnnodeveloper.github.io/gateway/](https://brunnnodeveloper.github.io/gateway/) · [Video walkthrough](https://brunnnodeveloper.github.io/gateway/walkthrough.mp4) · [brunnojob.tech](https://brunnojob.tech/)
+
+White is a hands-on lab for payment processing and fraud review. The HTTP API, transaction rules, audit events and SQLite storage run locally. Merchants, authorizations, settlement and refunds are simulated. No bank receives a request and no money moves.
 
 [![A BRL 125 Pix charge moves through settlement, a report, a merchant block and a full refund](docs/preview.gif)](https://brunnnodeveloper.github.io/gateway/)
 
@@ -45,7 +47,7 @@ Here, *white gateway* means an operator that refuses to participate in scams, in
 1. Select **Lime House**, enter 125.00, choose **Pix** and click **Create test charge**. Settle the pending charge.
 2. Click **Report**. The amount moves from cleared payments to funds on hold. The merchant cannot create or settle charges. Switch to **Sun Studio** to verify that it remains active.
 3. Return to Lime House. For a false positive, choose **Dismiss alert** and enter the review key. The merchant can resume only when all alerts are resolved and no fraud has been confirmed.
-4. For a confirmed scam, click **Confirm fraud**, enter the key and apply the decision. The merchant is permanently banned. Clara records a full refund against the original payment. A database transaction commits the payment state, unique refund and audit event together.
+4. For a confirmed scam, click **Confirm fraud**, enter the key and apply the decision. The merchant is permanently banned. White records a full refund against the original payment. A database transaction commits the payment state, unique refund and audit event together.
 5. Report and review each affected payment, including after a ban. Legitimate payments remain intact. Pending charges cannot settle after a ban. Expand the audit log to inspect the latest 50 events in UTC.
 
 ## Local API
@@ -74,6 +76,10 @@ Use integer BRL cents from 1 to 10,000,000. Scenario values are Normal, Decline 
 - The dashboard removes the token from the address bar and uses session storage. One operator has both keys and access to all test merchants. This is a single-user lab.
 - SQLite has no built-in encryption here. Protect your device and backups. Someone with filesystem access can change the audit trail.
 - Reports and simulated alerts drive detection. There is no live risk scoring, identity verification or bank integration. Real refunds depend on payment network rules. This exercise provides no certification under PCI DSS, LGPD or Brazilian financial regulations.
+
+## About me
+
+I’m [Brunno](https://brunnojob.tech/). I built White to show how Brazilian payment flows, fraud reviews and refunds work together in a local sandbox. Find more of my work on [GitHub](https://github.com/brunnnodeveloper).
 
 ## Topics
 

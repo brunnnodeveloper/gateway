@@ -1,4 +1,4 @@
-name: Publish Clara
+name: Publish White
 on:
   push:
     branches: [main]
