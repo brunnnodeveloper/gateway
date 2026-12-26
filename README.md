@@ -1,31 +1,24 @@
 # White | Brazilian payment gateway
 
-[![White dashboard showing simulated Brazilian payments and a transaction under review](docs/dashboard.png)](https://brunnnodeveloper.github.io/gateway/)
+[![White on GitHub Pages with a Pix payment under review, two cleared payments and a pending Boleto](docs/dashboard.png)](https://brunnnodeveloper.github.io/gateway/)
 
-[https://brunnnodeveloper.github.io/gateway/](https://brunnnodeveloper.github.io/gateway/) · [Video walkthrough](https://brunnnodeveloper.github.io/gateway/walkthrough.mp4) · [brunnojob.tech](https://brunnojob.tech/)
+**[Try White in your browser](https://brunnnodeveloper.github.io/gateway/) — no download, installation or sign-in required.**
 
-White is a hands-on lab for payment processing and fraud review. The HTTP API, transaction rules, audit events and SQLite storage run locally. Merchants, authorizations, settlement and refunds are simulated. No bank receives a request and no money moves.
+Simulate a Brazilian payment, report a suspicious transaction and decide whether to refund it. You play both the merchant and the reviewer. All transactions are fictional. No money moves.
 
-[![A BRL 125 Pix charge moves through settlement, a report, a merchant block and a full refund](docs/preview.gif)](https://brunnnodeveloper.github.io/gateway/)
+## Try a Pix refund on GitHub Pages
 
-## Try it online
+1. Keep **Lime House**, **Pix** and **Normal** selected. Click **Create test charge** for BRL 125.00.
+2. Choose **Simulate settlement**. The amount moves into cleared payments.
+3. Click **Report**. White puts the payment on hold and blocks the merchant. Switch to **Sun Studio** to see that the other merchant can still take payments.
+4. Return to **Lime House**. Select **Confirm fraud**, then **Apply decision**. The merchant is banned and the payer receives a full simulated refund. For a false positive, choose **Dismiss alert** instead.
+5. Open the audit log to see each event. Choose **Reset demo** and **Start over** to try another scenario.
 
-[Try White in your browser](https://brunnnodeveloper.github.io/gateway/). Create a charge, settle it if pending, then choose **Report**. The merchant is blocked immediately. Choose **Dismiss alert** or **Confirm fraud** and apply the decision. The browser demo lets you play both roles without a key. Refresh or use **Reset demo** to clear the in-memory history for both merchants. No payment data leaves the tab. The local edition below uses SQLite and a separate review key.
+The browser keeps the demo in memory in the current tab. Refreshing the page or resetting the demo clears both merchants’ histories. No payment data leaves the tab.
 
-## Run locally
+[![Animated tour of the interactive Pages sandbox from Pix settlement through a merchant ban, refund and reset](docs/preview.gif)](https://brunnnodeveloper.github.io/gateway/)
 
-Install Git and an up-to-date Node.js 24 release. Download the repository once. The application and tests then work offline without npm packages.
-
-```sh
-git clone https://github.com/brunnnodeveloper/gateway.git
-cd gateway
-node --test
-node server.mjs
-```
-
-1. Open the private dashboard URL printed in the terminal on the same machine. The server listens on 127.0.0.1 port 8787. Opening the HTML file directly skips the API.
-2. Keep the separate review key private. Use it only in the review dialog. Restarting the server rotates both credentials. Open the new URL after each restart.
-3. Press Ctrl+C to stop. The ignored file `local.sqlite` preserves history. To start fresh, stop the server and move the database to a private backup folder. Back up an older database before starting this release, which translates existing records on first use.
+[Watch the 24-second 3D walkthrough](https://brunnnodeveloper.github.io/gateway/walkthrough.mp4) · [Open the interactive demo](https://brunnnodeveloper.github.io/gateway/) · [brunnojob.tech](https://brunnojob.tech/)
 
 ## Payment methods
 
@@ -39,6 +32,21 @@ node server.mjs
 | Google Pay | Simulated wallet approval without a device or SDK |
 
 Choose **Decline** to reject an attempt without collecting funds. **Post-payment alert** simulates a payment that has already settled and triggered a report. Never enter real financial or personal information.
+
+## Run locally
+
+This optional edition adds an HTTP API, persistent SQLite history and a private review key. Install Git and an up-to-date Node.js 24 release. Download the repository once. The application and tests then work offline without npm packages.
+
+```sh
+git clone https://github.com/brunnnodeveloper/gateway.git
+cd gateway
+node --test
+node server.mjs
+```
+
+1. Open the private dashboard URL printed in the terminal on the same machine. The server listens on 127.0.0.1 port 8787. Opening the HTML file directly skips the API.
+2. Keep the separate review key private. Use it only in the review dialog. Restarting the server rotates both credentials. Open the new URL after each restart.
+3. Press Ctrl+C to stop. The ignored file `local.sqlite` preserves history. To start fresh, stop the server and move the database to a private backup folder. Back up an older database before starting this release, which translates existing records on first use.
 
 ## White gateway policy
 
@@ -71,7 +79,7 @@ Use the URL fragment after the hash as the bearer token. Send it in the Authoriz
 
 Use integer BRL cents from 1 to 10,000,000. Scenario values are Normal, Decline and Alert. Use a new UUID for each charge. Retry with the identical body to retrieve its current state. Reusing a key with changed fields returns HTTP 409. Other POST routes accept only a payment ID such as `{"id":1}`.
 
-## Security boundaries
+## Local security boundaries
 
 - The API validates fields and uses parameterized SQL. Extra fields are rejected. There are no inputs for card numbers, CVVs, tax IDs or bank credentials.
 - Host and Origin checks, a restrictive Content Security Policy and a global limit of 240 API calls per minute reduce exposure. Keep the port private.

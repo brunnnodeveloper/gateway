@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>White | Brazilian payment gateway</title><link rel="stylesheet" href="style.css">
 <header><b>White</b><nav><a href="#tour">Walkthrough</a><button id="reset">Reset demo</button></nav></header>
 <main>
 <div class="top"><h1>Payment sandbox</h1><div class="tools"><label for="shop">Merchant</label><select aria-label="Merchant" id="shop"></select></div></div>
-<p>Browser simulation only. No money moves. Refresh or reset to start over.</p><section><div class="hero"><small>Cleared payments</small><strong id="balance"></strong><div id="status"></div></div>
+<p>Try it in your browser. No download or sign-in required. All payments are simulated.</p><section><div class="hero"><small>Cleared payments</small><strong id="balance"></strong><div id="status"></div></div>
 <article><small>Under review</small><strong id="held"></strong>Funds on hold</article>
 <article><small>Refunded</small><strong id="returned"></strong>Full refunds</article></section>
 <p role="status" id="guide"></p><p role="alert" id="error"></p>

@@ -8,7 +8,7 @@ const app=gateway(new URL('./local.sqlite',import.meta.url))
 const host='127.0.0.1:8787'
 const key=()=>randomBytes(32).toString('hex')
 const token=key(), reviewer=key()
-const assets=new Map([['/',['text/html','index.html']],['/app.js',['text/javascript','app.js']],['/style.css',['text/css','style.css']]])
+const assets=new Map([['/favicon.svg',['image/svg+xml','docs/favicon.svg']],['/',['text/html','index.html']],['/app.js',['text/javascript','app.js']],['/style.css',['text/css','style.css']]])
 let start=Date.now(), count=0
 createServer({requestTimeout:10000},async(req,res)=>{
   function send(code,body,type='application/json'){
