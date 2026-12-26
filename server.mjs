@@ -37,8 +37,8 @@ createServer({requestTimeout:10000},async(req,res)=>{
     let data
     try {data=JSON.parse(raw)} catch {check(false)}
     send(200,app.run(req.url.slice(5),data,h['x-review']===reviewer))
-  } catch(e){send(e.status||500,{error:'Operação rejeitada'})}
+  } catch(e){send(e.status||500,{error:'Request rejected'})}
 }).listen(8787,'127.0.0.1',()=>{
-  console.log('Painel privado http://'+host+'/#'+token)
-  console.log('Chave de análise',reviewer)
+  console.log('Private dashboard http://'+host+'/#'+token)
+  console.log('Review key',reviewer)
 })

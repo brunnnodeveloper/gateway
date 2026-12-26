@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clara • Gateway local</title><link rel="stylesheet" href="/style.css">
-<header><b>◈ clara</b><span>● &nbsp; Sandbox local</span></header>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara • Local gateway</title><link rel="stylesheet" href="/style.css">
+<header><b>clara</b><span>Local sandbox</span></header>
 <main>
-<div class="top"><h1>Pagamentos</h1><select aria-label="Loja" id="shop"></select></div>
-<section><div class="hero"><small>Recebido sem alertas</small><strong id="balance"></strong><div id="status"></div></div>
-<article><small>Em análise</small><strong id="held"></strong>Valores retidos</article>
-<article><small>Reembolsado</small><strong id="returned"></strong>Devoluções integrais</article></section>
+<div class="top"><h1>Payments</h1><select aria-label="Merchant" id="shop"></select></div>
+<section><div class="hero"><small>Cleared payments</small><strong id="balance"></strong><div id="status"></div></div>
+<article><small>Under review</small><strong id="held"></strong>Funds on hold</article>
+<article><small>Refunded</small><strong id="returned"></strong>Full refunds</article></section>
 <p role="alert" id="error"></p>
 <div class="grid">
-<article><h2>Nova cobrança</h2>
+<article><h2>New charge</h2>
 <form id="charge">
-<label>Valor em reais<input id="amount" required inputmode="decimal" value="125,00" maxlength="9"></label>
-<label>Forma de pagamento<select id="method"></select></label>
-<label>Cenário simulado<select id="scenario"><option>Normal</option><option>Recusa</option><option value="Alerta">Pagamento com alerta</option></select></label>
-<button id="submitCharge">Simular cobrança</button></form>
-<p>Somente dados fictícios. Nenhum dinheiro será movimentado.</p></article>
-<article><h2>Transações</h2><div id="rows"></div></article>
+<label>Amount in BRL<input id="amount" required inputmode="decimal" value="125.00" maxlength="9"></label>
+<label>Payment method<select id="method"></select></label>
+<label>Test scenario<select id="scenario"><option>Normal</option><option>Decline</option><option value="Alert">Post-payment alert</option></select></label>
+<button id="submitCharge">Create test charge</button></form>
+<p>Use fictional data only. No money moves.</p></article>
+<article><h2>Transactions</h2><div id="rows"></div></article>
 </div>
-<details open><summary>Política white · Tolerância zero a golpes</summary>
-<p>Uma gateway white combate golpes e protege o pagador. Uma operação black, no sentido usado aqui, aceita ou facilita golpes em troca de comissão. São termos informais. Tolerância zero é um compromisso de agir diante de indícios, sem garantia de detectar toda fraude.</p>
-<p>Denuncie cada pagamento suspeito. O primeiro alerta bloqueia a loja durante a análise. Confirme cada fraude com a chave do terminal para banir a loja e devolver 100% ao pagador original. Descarte falsos positivos para liberar os valores legítimos.</p></details>
-<details><summary>Auditoria geral · últimos 50 eventos (UTC)</summary><div id="audit"></div></details>
-</main>
-<dialog id="review"><form method="dialog"><h2 id="decision"></h2><p id="warning"></p><label>Chave de análise<input id="secret" type="password" autocomplete="off"></label><button value="yes">Aplicar decisão</button><button value="no">Cancelar</button></form></dialog>
+<details open><summary>White gateway policy · Zero tolerance for scams</summary>
+<p>A white gateway investigates reports and refunds victims. A black gateway knowingly helps scammers for a cut. These informal labels describe operator conduct. No system detects every scam.</p>
+<p>Report each suspicious payment. The first report blocks charges and settlements. Use the terminal review key to dismiss a false alarm or confirm fraud. Confirmation bans the merchant and refunds the full payment to its original payer.</p></details>
+<details><summary>All merchants · Last 50 audit events (UTC)</summary><div id="audit"></div></details>
+<a href="https://brunnojob.tech/" rel="noreferrer">brunnojob.tech</a></main>
+<dialog id="review"><form method="dialog"><h2 id="decision"></h2><p id="warning"></p><label>Review key<input id="secret" type="password" autocomplete="off"></label><button value="yes">Apply decision</button><button value="no">Cancel</button></form></dialog>
 <script src="/app.js"></script></html>
