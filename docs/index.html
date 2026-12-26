@@ -1,34 +1,32 @@
 <!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Follow a simulated Brazilian Pix payment from settlement to fraud review and a full refund.">
-<title>White | Brazilian payment gateway</title>
-<style>
-*{box-sizing:border-box}body{background:#071d2b;color:#f4faf9;font:17px/1.6 system-ui;margin:auto;width:min(1120px,90%)}
-header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-header,footer{padding:26px 0;border-bottom:1px solid #31505a}header strong{letter-spacing:-2px;font-size:32px}
-a,small{color:#76efcc}small{letter-spacing:2px;text-transform:uppercase;font-weight:bold}a{text-underline-offset:5px}
-section{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:54px 0;align-items:center}
-h1{font-size:clamp(42px,6vw,78px);letter-spacing:-.055em;line-height:1.03;margin:16px 0}
-p,li{color:#c4d5dd}video{width:100%;border-radius:20px;border:1px solid #35636a;display:block}
-h2{line-height:1.2;letter-spacing:-1px;font-size:32px;margin-top:0}
-pre{padding:21px;background:#112f3d;border-radius:14px;overflow:auto;font-size:14px}
-article{min-width:0}footer{border-top:1px solid #31505a}
-@media(max-width:760px){section{grid-template-columns:1fr;padding:32px 0;gap:12px}}
-</style>
-<header><strong>White</strong><nav><a href="#start">Run locally</a><a href="https://github.com/brunnnodeveloper/gateway">GitHub</a></nav></header>
-<section><article><small>Brazilian payment gateway</small><h1>From Pix to a full refund.</h1></article>
-<article><p>Follow a BRL 125.00 test payment through settlement, a scam report and a merchant ban. The 18-second walkthrough uses fictional transactions. No money moves.</p>
-<nav><a href="walkthrough.mp4">Open MP4</a><a href="preview.gif">View animated GIF</a></nav></article></section>
-<video poster="dashboard.png" controls playsinline preload="auto" muted aria-label="Six-step fraud review walkthrough" src="walkthrough.mp4"></video>
-<section id="start"><article><h2>How the review works</h2>
-<p>Create a Pix charge, simulate settlement and report the payment. White blocks the merchant while the report is open. A reviewer can dismiss a false alarm or confirm fraud, ban the merchant and refund the original payer in full.</p>
-<p>This is the project's white gateway policy. Every report calls for action. Detection depends on simulated alerts and reports.</p></article>
-<article><h2>Run the sandbox offline</h2><p>Install Node.js 24 and Git. Clone once, then run locally without third-party packages.</p>
-<pre>git clone https://github.com/brunnnodeveloper/gateway.git
-cd gateway
-node --test
-node server.mjs</pre>
-<p>Open the private URL printed in your terminal. Keep the review key private. This public page only plays the recording.</p></article></section>
-<footer><span>About me · <a href="https://github.com/brunnnodeveloper">Brunno</a></span><a href="https://brunnojob.tech/">brunnojob.tech</a><a href="https://github.com/brunnnodeveloper/gateway#readme">API and security guide</a></footer></html>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>White | Brazilian payment gateway</title><link rel="stylesheet" href="style.css">
+<header><b>White</b><nav><a href="#tour">Walkthrough</a><button id="reset">Reset demo</button></nav></header>
+<main>
+<div class="top"><h1>Payment sandbox</h1><div class="tools"><label for="shop">Merchant</label><select aria-label="Merchant" id="shop"></select></div></div>
+<p>Browser simulation only. No money moves. Refresh or reset to start over.</p><section><div class="hero"><small>Cleared payments</small><strong id="balance"></strong><div id="status"></div></div>
+<article><small>Under review</small><strong id="held"></strong>Funds on hold</article>
+<article><small>Refunded</small><strong id="returned"></strong>Full refunds</article></section>
+<p role="status" id="guide"></p><p role="alert" id="error"></p>
+<div class="grid">
+<article><h2>New charge</h2>
+<form id="charge">
+<label>Amount in BRL<input id="amount" required inputmode="decimal" value="125.00" maxlength="9"></label>
+<label>Payment method<select id="method"></select></label>
+<label>Test scenario<select id="scenario"><option>Normal</option><option>Decline</option><option value="Alert">Post-payment alert</option></select></label>
+<button id="submitCharge">Create test charge</button></form>
+<p>Pix and Boleto require settlement. Cards and wallets settle immediately in the normal scenario.</p></article>
+<article><h2>Transactions</h2><div id="rows"></div></article>
+</div>
+<details open><summary>White gateway policy · Zero tolerance for scams</summary>
+<p>A white gateway investigates reports and refunds victims. A black gateway knowingly helps scammers for a cut. These informal labels describe operator conduct. No system detects every scam.</p>
+<p>Report each suspicious payment. The first report blocks charges and settlements. In this demo you also act as the reviewer. You can dismiss a false alarm or confirm fraud. Confirmation bans the merchant and refunds the full payment to its original payer.</p></details>
+<details><summary>All merchants · Last 50 audit events (UTC)</summary><div id="audit"></div></details>
+<details id="tour"><summary>Walkthrough · From Pix to a full refund</summary>
+<video controls playsinline preload="none" poster="dashboard.png" src="walkthrough.mp4" aria-label="Pix payment and fraud review"></video>
+<a href="preview.gif">Animated GIF</a> · <a href="walkthrough.mp4">Open video</a></details>
+<footer><a href="https://github.com/brunnnodeveloper/gateway#run-locally">Run locally with SQLite</a><a href="https://github.com/brunnnodeveloper/gateway">GitHub</a><a href="https://brunnojob.tech/">About me · Brunno</a></footer></main>
+<dialog id="review"><form method="dialog"><h2 id="decision"></h2><p id="warning"></p><button value="yes">Apply decision</button><button value="no">Cancel</button></form></dialog>
+<dialog id="restart"><form method="dialog"><h2>Reset demo?</h2><p>This clears both merchants and all simulated transactions in this tab.</p><button value="reset">Start over</button><button value="no">Cancel</button></form></dialog>
+<script type="module" src="sandbox.js"></script></html>

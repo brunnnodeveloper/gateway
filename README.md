@@ -8,6 +8,10 @@ White is a hands-on lab for payment processing and fraud review. The HTTP API, t
 
 [![A BRL 125 Pix charge moves through settlement, a report, a merchant block and a full refund](docs/preview.gif)](https://brunnnodeveloper.github.io/gateway/)
 
+## Try it online
+
+[Try White in your browser](https://brunnnodeveloper.github.io/gateway/). Create a charge, settle it if pending, then choose **Report**. The merchant is blocked immediately. Choose **Dismiss alert** or **Confirm fraud** and apply the decision. The browser demo lets you play both roles without a key. Refresh or use **Reset demo** to clear the in-memory history for both merchants. No payment data leaves the tab. The local edition below uses SQLite and a separate review key.
+
 ## Run locally
 
 Install Git and an up-to-date Node.js 24 release. Download the repository once. The application and tests then work offline without npm packages.
@@ -22,8 +26,6 @@ node server.mjs
 1. Open the private dashboard URL printed in the terminal on the same machine. The server listens on 127.0.0.1 port 8787. Opening the HTML file directly skips the API.
 2. Keep the separate review key private. Use it only in the review dialog. Restarting the server rotates both credentials. Open the new URL after each restart.
 3. Press Ctrl+C to stop. The ignored file `local.sqlite` preserves history. To start fresh, stop the server and move the database to a private backup folder. Back up an older database before starting this release, which translates existing records on first use.
-
-GitHub Pages serves the recorded demonstration from `docs/`. The interactive dashboard and review controls run on your computer.
 
 ## Payment methods
 
@@ -42,7 +44,7 @@ Choose **Decline** to reject an attempt without collecting funds. **Post-payment
 
 Here, *white gateway* means an operator that refuses to participate in scams, investigates reports and refunds victims. *Black gateway* describes an operator that knowingly enables scammers for a share of the proceeds. These are informal descriptions of conduct. Zero tolerance means acting on every reported signal. It cannot guarantee detection of every scam.
 
-### Reproduce the walkthrough
+### Reproduce the walkthrough locally
 
 1. Select **Lime House**, enter 125.00, choose **Pix** and click **Create test charge**. Settle the pending charge.
 2. Click **Report**. The amount moves from cleared payments to funds on hold. The merchant cannot create or settle charges. Switch to **Sun Studio** to verify that it remains active.
